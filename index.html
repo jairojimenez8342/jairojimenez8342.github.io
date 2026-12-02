@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ClipShield — 100% Offline Windows 11 Clipboard Guard &amp; Secret Sanitizer</title>
+  <meta name="description" content="Keep API keys, .env passwords, and connection strings out of Windows Clipboard History (Win+V), Cloud Sync, and AI chats. Open-source C++20 with zero networking DLLs.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ClipShield — Offline Windows 11 Clipboard Privacy Guard">
+  <meta property="og:description" content="Blocks secrets from Win+V and Cloud Sync automatically, sanitizes AI prompts with Ctrl+Alt+V, restores replies with Ctrl+Alt+R, and imports zero networking libraries.">
+  <meta property="og:url" content="https://jairojimenez8342.github.io/">
+  <meta property="og:image" content="https://jairojimenez8342.github.io/assets/demo-poster.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="assets/clipshield-icon.png">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <img src="assets/clipshield-icon.png" alt="ClipShield shield icon" width="30" height="30">
+        <span>ClipShield</span>
+        <span class="ver-chip">v1.0.0</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#workflow">Workflow</a>
+        <a href="#security">Offline Proof</a>
+        <a href="#detectors">Detectors</a>
+        <a href="#pro">Pro &amp; Teams</a>
+        <a href="https://github.com/jairojimenez8342/clipshield" class="nav-gh" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <div class="pill-strip">
+          <span class="pill pill-green"><span class="dot"></span> 0 Network DLLs Verified</span>
+          <span class="pill pill-blue">C++20 Static /MT · 448 KB</span>
+          <span class="pill">Apache-2.0 Open Source</span>
+        </div>
+
+        <h1>Stop leaking secrets to <code>Win+V</code> and AI chats.</h1>
+        <p class="hero-lead">
+          Copying an API key, <code>.env</code> secret, or database URL on Windows 11 quietly saves it to Clipboard History, Cloud Sync, and prompts.
+          <strong>ClipShield</strong> runs silently in your tray with <strong>zero networking code</strong>, suppresses sensitive copies from <code>Win+V</code>, sanitizes AI pastes on <code>Ctrl+Alt+V</code>, and restores replies via an ephemeral RAM vault wiped on <code>Win+L</code>.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://github.com/jairojimenez8342/clipshield/releases/download/v1.0.0/ClipShield-1.0.0-win-x64-portable.zip">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            Download Portable ZIP (v1.0.0 · x64)
+          </a>
+          <a class="btn btn-secondary" href="https://github.com/jairojimenez8342/clipshield" target="_blank" rel="noopener">
+            Inspect Source on GitHub
+          </a>
+          <a class="btn btn-ghost" href="#pro">
+            Pro &amp; Teams Early Access
+          </a>
+        </div>
+
+        <div class="verify-strip">
+          <div class="verify-item">
+            <span class="verify-label">SHA-256</span>
+            <code id="sha256-val">4643995b29660d0f78ac1100d6dbbfcadc9d21a7c57b98f8d93515a24d483a75</code>
+            <button type="button" class="copy-btn" data-copy="Get-FileHash .\ClipShield-1.0.0-win-x64-portable.zip -Algorithm SHA256" title="Copy PowerShell checksum command">Copy PS Check</button>
+          </div>
+          <div class="verify-meta">
+            <span>Zero VC++ Redistributable required</span>
+            <span aria-hidden="true">·</span>
+            <span>No Admin rights (<code>asInvoker</code>)</span>
+            <span aria-hidden="true">·</span>
+            <a href="https://github.com/microsoft/winget-pkgs/pull/491863" target="_blank" rel="noopener">WinGet PR #491863</a>
+          </div>
+        </div>
+
+        <div class="video-frame">
+          <div class="window-chrome">
+            <div class="chrome-left">
+              <img src="assets/clipshield-icon.png" alt="" width="16" height="16">
+              <span>ClipShield_Demo_1080p60.mp4 — Live Windows 11 Capture</span>
+            </div>
+            <span class="chrome-tag">1080p60 · Real Daemon</span>
+          </div>
+          <video controls playsinline preload="metadata" poster="assets/demo-poster.jpg">
+            <source src="assets/clipshield-demo-1080p60.mp4" type="video/mp4">
+            Your browser does not support HTML5 video. Watch the demo on <a href="https://github.com/jairojimenez8342/clipshield">GitHub</a>.
+          </video>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Numbers -->
+    <section class="metrics-band">
+      <div class="container metrics-grid">
+        <div class="metric-card">
+          <div class="metric-val ok">0 DLLs</div>
+          <div class="metric-label">Networking imports verified in CI via <code>dumpbin /IMPORTS</code></div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val cyan">0.45 ms</div>
+          <div class="metric-label">Average scan latency on ~8 KB payloads (zero backtracking regex)</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val">0 MB</div>
+          <div class="metric-label"><code>msedgewebview2.exe</code> child footprint when Settings is closed</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val">RAM Only</div>
+          <div class="metric-label">Vault wiped via <code>SecureZeroMemory</code> on timeout or <code>Win+L</code></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Workflow Demo -->
+    <section id="workflow" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>How ClipShield protects every copy &amp; prompt</h2>
+          <p>Deliberately leaves <code>Ctrl+Shift+V</code> untouched for browsers and IDEs. Everything runs locally on your clipboard.</p>
+        </div>
+
+        <div class="flow-tabs" role="tablist" aria-label="Interactive workflow steps">
+          <button type="button" class="flow-tab active" data-step="copy" role="tab" aria-selected="true">1. Copy Secret (<code>Ctrl+C</code>)</button>
+          <button type="button" class="flow-tab" data-step="sanitize" role="tab" aria-selected="false">2. Sanitize &amp; Paste (<code>Ctrl+Alt+V</code>)</button>
+          <button type="button" class="flow-tab" data-step="restore" role="tab" aria-selected="false">3. Restore Reply (<code>Ctrl+Alt+R</code>)</button>
+          <button type="button" class="flow-tab" data-step="lock" role="tab" aria-selected="false">4. Lock Wipe (<code>Win+L</code>)</button>
+        </div>
+
+        <div class="flow-panel">
+          <div class="flow-code-wrap">
+            <div class="flow-panel-hdr">
+              <span id="flow-env-label">Windows Clipboard Payload</span>
+              <span id="flow-status-badge" class="status-badge ok">CanIncludeInClipboardHistory = 0</span>
+            </div>
+            <pre id="flow-code" class="flow-code"></pre>
+          </div>
+          <div class="flow-explain">
+            <h3 id="flow-title"></h3>
+            <p id="flow-desc"></p>
+            <ul id="flow-bullets" class="check-list"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Offline Security Proof -->
+    <section id="security" class="section section-alt">
+      <div class="container two-col">
+        <div>
+          <span class="eyebrow">Verifiable Threat Model</span>
+          <h2>Don't trust security claims. Inspect the PE imports.</h2>
+          <p class="muted-p">
+            Clipboard guards inherently resemble keyloggers or clipper heuristics when unsigned. ClipShield proves it cannot exfiltrate your clipboard by linking <strong>zero networking libraries</strong> and publishing reproducible GitHub Actions Release builds with <code>SHA256SUMS.txt</code>.
+          </p>
+          <ul class="check-list">
+            <li><strong>Triple WebView2 offline lock:</strong> Loaded in-memory via <code>NavigateToString</code>, locked with CSP <code>default-src 'none'</code>, remote requests aborted with <code>403 Forbidden</code>, and host objects disabled.</li>
+            <li><strong>Privilege fail-safe:</strong> Elevated UAC windows cannot be inspected by <code>asInvoker</code> processes; excluded-app checks fail closed rather than dropping protection.</li>
+            <li><strong>Unsigned <code>v1.0.0</code> disclosure:</strong> Windows SmartScreen may show an "Unknown publisher" warning on first run until signed Microsoft Store (MSIX) distribution is added.</li>
+          </ul>
+          <div class="inline-links">
+            <a href="https://github.com/jairojimenez8342/clipshield/blob/master/SECURITY.md" target="_blank" rel="noopener">Read SECURITY.md &rarr;</a>
+            <a href="https://github.com/jairojimenez8342/clipshield/actions/workflows/ci.yml" target="_blank" rel="noopener">Inspect Live CI Gate &rarr;</a>
+          </div>
+        </div>
+
+        <div class="terminal-card">
+          <div class="terminal-hdr">
+            <span>PowerShell — Static /MT Import Gate</span>
+            <button type="button" class="copy-btn" data-copy=".\scripts\verify_binary_imports.ps1 -BinaryPath .\clipshield_daemon.exe -ForbidDynamicCrt">Copy</button>
+          </div>
+          <pre><code><span class="t-prompt">PS C:\ClipShield&gt;</span> .\scripts\verify_binary_imports.ps1 -BinaryPath .\clipshield_daemon.exe -ForbidDynamicCrt
+<span class="t-ok">[verify_binary_imports] PASS on clipshield_daemon.exe (6 OS DLLs, 0 network DLLs, 0 dynamic CRT DLLs):</span>
+    ADVAPI32.dll
+    USER32.dll
+    WTSAPI32.dll
+    SHELL32.dll
+    ole32.dll
+    KERNEL32.dll
+
+<span class="t-prompt">PS C:\ClipShield&gt;</span> <span class="t-dim"># Zero WS2_32, WINHTTP, WININET, URLMON, DNSAPI, or libcurl</span></code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Detectors Grid -->
+    <section id="detectors" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Precision first: 0 false positives on code, hashes &amp; UUIDs</h2>
+          <p>Deterministic linear C++20 scanning combines known prefixes, mathematical checksums, and Shannon entropy in context.</p>
+        </div>
+        <div class="detectors-grid">
+          <div class="det-item"><strong>PEM / OpenSSH Keys</strong><span><code>[PRIVATE_KEY_N]</code> · RSA, EC, OpenSSH blocks</span></div>
+          <div class="det-item"><strong>Vendor API Keys</strong><span><code>[API_KEY_N]</code> · <code>sk-</code>, <code>sk_live_</code>, <code>ghp_</code>, <code>AKIA</code>, <code>AIza</code></span></div>
+          <div class="det-item"><strong>JWT Tokens</strong><span><code>[JWT_N]</code> · Validated 3-segment Base64Url</span></div>
+          <div class="det-item"><strong>Bearer &amp; Basic Auth</strong><span><code>[BEARER_TOKEN_N]</code> · <code>[BASIC_AUTH_N]</code> · Entropy guard</span></div>
+          <div class="det-item"><strong>URI Credentials</strong><span><code>[URI_CREDENTIAL_N]</code> · <code>scheme://user:pass@host</code></span></div>
+          <div class="det-item"><strong><code>.env</code> Assignments</strong><span><code>[ENV_SECRET_N]</code> · Key context + entropy check</span></div>
+          <div class="det-item"><strong>Cards, IBAN &amp; DNI/NIE</strong><span>Strict Luhn, ISO 7064 Mod 97-10 &amp; Mod 23</span></div>
+          <div class="det-item"><strong>Custom Rules &amp; Exclusions</strong><span><code>[CUSTOM_SECRET_N]</code> · Excluded apps &amp; allowlist</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Free vs Future Pro & Teams Waitlist -->
+    <section id="pro" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2>Free &amp; auditable core. Roadmap for Pro &amp; Teams.</h2>
+          <p>No tracking forms, no third-party email lists, and no paywall on core protection. Vote on Pro/Teams features directly on GitHub.</p>
+        </div>
+
+        <div class="pricing-grid">
+          <div class="plan-card">
+            <div class="plan-top">
+              <span class="plan-name">ClipShield Community</span>
+              <span class="plan-price">$0 <span>Apache-2.0 Forever</span></span>
+            </div>
+            <p class="plan-desc">Everything needed for individual Windows 11 developers and privacy-conscious users.</p>
+            <ul class="check-list">
+              <li>Auto-shield against <code>Win+V</code> &amp; Microsoft Cloud Clipboard</li>
+              <li><code>Ctrl+Alt+V</code> sanitize &amp; <code>Ctrl+Alt+R</code> restore from RAM vault</li>
+              <li>All 12 built-in detectors + up to 64 custom user rules</li>
+              <li>Excluded apps (e.g. <code>keepassxc.exe</code>) &amp; allowlist literals</li>
+              <li>Static <code>/MT</code> portable ZIP, per-user scripts &amp; <code>clipshield.exe</code> CLI</li>
+            </ul>
+            <a class="btn btn-secondary btn-full" href="https://github.com/jairojimenez8342/clipshield/releases/tag/v1.0.0">Download v1.0.0 Free</a>
+          </div>
+
+          <div class="plan-card plan-pro">
+            <div class="plan-top">
+              <span class="plan-name">ClipShield Pro &amp; Teams <span class="badge-soon">Early Access</span></span>
+              <span class="plan-price">Planned <span>2027</span></span>
+            </div>
+            <p class="plan-desc">Built for power users, agencies, and engineering teams adopting AI tools safely without telemetry.</p>
+            <ul class="check-list">
+              <li>Signed Microsoft Store (<strong>MSIX</strong>) &amp; enterprise MSI distribution (zero SmartScreen warning)</li>
+              <li>Offline Ed25519 license verification (preserves 0-network guarantee)</li>
+              <li><strong>Per-app policy profiles</strong> (strict masking in browsers/Slack, relaxed in local IDE)</li>
+              <li><strong>DPAPI-protected multi-entry vault</strong> with quick selective restore switcher</li>
+              <li>Managed team rule packs &amp; read-only Group Policy / JSON configs</li>
+            </ul>
+            <div class="pro-cta-stack">
+              <a class="btn btn-primary btn-full" href="https://github.com/jairojimenez8342/clipshield/discussions/2" target="_blank" rel="noopener">
+                Join Pro / Teams Early Access on GitHub Discussions
+              </a>
+              <a class="btn btn-ghost btn-full" href="https://github.com/jairojimenez8342/clipshield/issues/new?template=feature_request.yml" target="_blank" rel="noopener">
+                Request Enterprise / Custom Detector Features
+              </a>
+            </div>
+            <p class="privacy-note">Zero cookies, zero tracking pixels, zero external email forms — feedback stays open on GitHub.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/clipshield-icon.png" alt="" width="22" height="22">
+        <span><strong>ClipShield</strong> · Apache License 2.0</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/jairojimenez8342/clipshield" target="_blank" rel="noopener">Repository</a>
+        <a href="https://github.com/jairojimenez8342/clipshield/releases" target="_blank" rel="noopener">Releases</a>
+        <a href="https://github.com/jairojimenez8342/clipshield/blob/master/SECURITY.md" target="_blank" rel="noopener">Security</a>
+        <a href="https://github.com/jairojimenez8342/clipshield/blob/master/ARCHITECTURE.md" target="_blank" rel="noopener">Architecture</a>
+        <a href="https://github.com/jairojimenez8342/clipshield/discussions" target="_blank" rel="noopener">Discussions</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
